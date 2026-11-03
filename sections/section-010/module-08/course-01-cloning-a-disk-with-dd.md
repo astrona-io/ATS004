@@ -31,6 +31,8 @@ Here you clone `/dev/vdb` onto `/dev/vdc`. Both disks are the same size, and the
 
 On a machine with two 1 GB spare disks, list the disks first, then clone one onto the other:
 
+<!-- astrona:playground:renew -->
+
 ```sh
 lsblk
 sudo dd if=/dev/vdb of=/dev/vdc bs=4M status=progress

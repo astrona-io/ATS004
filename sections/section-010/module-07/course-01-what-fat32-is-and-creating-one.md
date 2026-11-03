@@ -32,6 +32,8 @@ The `-F 32` option forces FAT32, whatever the size of the disk. This matters bec
 
 Here is the command on a Linux machine with a blank spare disk at `/dev/vdb`. It finds the disk and formats it as FAT32 with the label `USBDATA`:
 
+<!-- astrona:playground:renew -->
+
 ```sh
 lsblk
 sudo mkfs.vfat -F 32 -n USBDATA /dev/vdb

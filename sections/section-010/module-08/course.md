@@ -16,16 +16,31 @@ After this module you can:
 
 ## Before you start
 
-This module has no playground. You read the two parts, then prove the skill in one graded mission.
+Every mission starts with a pre-flight check. Make sure you know the basics below, and know what waits for you in your training ship.
 
 ### What you should already know
 
 - **Finding disks.** You can list block devices with `lsblk` and read filesystem details with `blkid`.
 - **Creating and mounting an ext4 filesystem.** You know `mkfs.ext4` and `mount`.
 
-### The machine you will use
+### What is in your playground
 
-The mission machine is an Ubuntu 24.04 virtual machine with two spare 1 GB disks. One already holds a small ext4 filesystem with sample data; the other is blank. The examples in the parts use `/dev/vdb` and `/dev/vdc`; on a real machine, always confirm the names with `lsblk` first.
+Your playground is one training spaceship: an Ubuntu 24.04 virtual machine with passwordless `sudo`.
+
+- Two spare 1 GB disks. The source disk already holds a small ext4 filesystem (label `SOURCEVOL`) with a sample file. The clone disk is blank. They are usually `/dev/vdb` and `/dev/vdc`, and also reachable as `/dev/disk/by-id/virtio-s010m08-source` and `/dev/disk/by-id/virtio-s010m08-clone`. Always confirm the names with `lsblk`.
+- `dd`, `tar`, `sha256sum` and `cmp` are installed.
+
+Start the playground and connect to it with `astrona ssh section-010-module-08-playground`. Run every command in the parts in that shell.
+
+<!-- astrona:playground -->
+> [!NOTE]
+> 🧪 **Hands-on playground for this module** — a clean, throwaway machine to explore on. No task, no grading. Folder: [`playground/`](https://github.com/astrona-io/ATS004/tree/main/sections/section-010/module-08/playground)
+>
+> ```sh
+> astrona run --git ssh://git@github.com/astrona-io/ATS004.git -c sections/section-010/module-08/playground
+> astrona destroy section-010-module-08-playground
+> ```
+
 
 ## The parts of this module
 

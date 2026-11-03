@@ -62,7 +62,7 @@ FAT32 stores each file's size in a 32-bit field, so one file can be at most just
 
 ## Clean up
 
-This module has no playground. If a mission machine is still running, remove it.
+Land your training ship before you leave. If the playground or a mission machine is still running, remove it.
 
 First, see what is still running:
 
@@ -70,12 +70,18 @@ First, see what is still running:
 astrona list
 ```
 
-If the list shows the mission, remove it by its name:
+Remove the playground. The command takes its name, not its folder path:
+
+```sh
+astrona destroy section-010-module-07-playground
+```
+
+If the list also shows the mission, remove it by its name:
 
 ```sh
 astrona destroy ats-004-lab-017
 ```
 
-Run `astrona list` again. The mission should no longer be in the list.
+Run `astrona list` again. The playground and the mission should no longer be in the list.
 
 > *FAT32 is the galaxy's shared shelf list: every ship can read it, and nobody's name is on the crates.*

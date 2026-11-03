@@ -312,6 +312,7 @@ commands, paths and host names exactly as the code has them.
   | 020-01 playground (SSHFS) | `client` 10.10.20.5, `srv` 10.10.20.10 | `10.10.20.0/24` |
   | 020-02 playground (NFS) | `client` 10.10.20.5, `server` 10.10.20.10 | `10.10.20.0/24` |
   | 050-02 playground (autofs) | `client` 10.10.50.5, `nfs` 10.10.50.10 | `10.10.50.0/24` |
+  | 020-03 playground (NBD and iSCSI) | `client` 10.10.60.5, `server` 10.10.60.10 | `10.10.60.0/24` |
   | 020 capstone | `terminal` 10.10.40.5, `app-srv1` 10.10.40.10 | `10.10.40.0/24` |
   | 050 capstone | `data-001` 10.10.50.5, `app-srv1` 10.10.50.10 | `10.10.50.0/24` |
 
@@ -357,11 +358,11 @@ commands, paths and host names exactly as the code has them.
 | Course outline the platform reads: every reading page and lab, in order. Never list `solution.md` here | `astrona.yaml` |
 | Overview, curriculum table, how to run things | `README.md` |
 | Section overview and its modules | `sections/section-0N0/README.md` |
-| Section knowledge check (scenario questions with hidden answers) | `sections/section-0N0/quiz.md` |
-| Final closed-book quiz for the whole domain | `sections/final-domain-quiz.md` |
+| Section knowledge check (scenario questions with hidden answers) | `sections/section-0N0/quiz.yaml` |
+| Final closed-book quiz for the whole domain | `sections/final-domain-quiz.yaml` |
 | Module reading: landing page, deep-dive parts, wrap-up | `sections/section-0N0/module-0M/course.md`, `course-0N-*.md` |
 | Graded lab: task, walkthrough, setup, grader | `.../labs/lab-0N/` (`question.md`, `solution.md`, `bootstrap/`, `validation/`) |
-| Ungraded sandbox for a module (every module except 010-07 and 010-08) | `.../playground/` (`config.yaml`, `bootstrap/`, `docs/overview.md` says what is in the box) |
+| Ungraded sandbox for a module (every module) | `.../playground/` (`config.yaml`, `bootstrap/`, `docs/overview.md` says what is in the box) |
 | One graded integration lab per section | `sections/section-0N0/capstone/labs/lab-01/` |
 
 A lab folder holds:
@@ -414,7 +415,7 @@ this order:
 - `topic`: exactly one of `filesystems`, `partitions`, `encryption`,
   `persistent-mounts`, `backup`, `remote-filesystems`, `lvm`, `raid`,
   `swap`, `automount`, `virtual-filesystems`, `performance`, `capacity`,
-  `quotas`, `links-and-hierarchy`.
+  `quotas`, `links-and-hierarchy`, `network-block-devices`.
 - `task_kind`: exactly one of `build` (set it up from scratch),
   `troubleshooting` (find and fix what is broken) or `migration` (move
   working storage to another disk, size or layout, for example `pvmove` or
@@ -433,14 +434,15 @@ this order:
 - Disks and partitions: `lsblk`, `blkid`, `gpt`, `mbr`, `fdisk`, `parted`,
   `partprobe`, `by-id-paths`
 - Filesystems: `mkfs`, `ext4`, `xfs`, `vfat`, `inodes`, `fsck`, `tune2fs`,
-  `labels`, `uuids`, `resize2fs`, `xfs-growfs`
+  `labels`, `uuids`, `resize2fs`, `xfs-growfs`, `mkfs.xfs`, `xfs_repair`,
+  `btrfs`, `subvolumes`, `snapshots`
 - Mounting: `mount`, `umount`, `findmnt`, `mount-options`, `fstab`,
   `systemd-mount`, `systemd-automount`, `busy-mount`, `lsof`, `fuser`,
-  `kill-signals`, `hidden-files`
+  `kill-signals`, `hidden-files`, `noatime`
 - Encryption: `luks`, `cryptsetup`, `keyslots`
 - Backup: `dd`, `tar`, `checksums`
 - Remote: `sshfs`, `fuse`, `nfs`, `nfs-exports`, `exportfs`, `showmount`,
-  `nfs-mount-options`
+  `nfs-mount-options`, `iscsi`, `iscsiadm`, `open-iscsi`, `netdev`
 - LVM: `pvcreate`, `vgcreate`, `lvcreate`, `vgextend`, `vgreduce`,
   `pvmove`, `lvextend`, `lvreduce`
 - RAID: `mdadm`, `raid1`, `raid5`, `mdadm-conf`, `raid-rebuild`,
@@ -450,7 +452,8 @@ this order:
   `wildcard-map`, `idle-timeout`
 - Virtual filesystems: `procfs`, `sysfs`, `sysctl`, `sysctl-d`,
   `file-descriptors`, `proc-mounts`
-- Performance: `iostat`, `iotop`, `pidstat`, `io-wait`, `disk-latency`
+- Performance: `iostat`, `iotop`, `pidstat`, `io-wait`, `disk-latency`, `udev`,
+  `io-scheduler`
 - Capacity and quotas: `df`, `du`, `quota`, `user-quota`, `group-quota`,
   `project-quota`, `xfs-quota`, `grace-period`
 - Links and hierarchy: `symlinks`, `hard-links`, `readlink`, `find`,

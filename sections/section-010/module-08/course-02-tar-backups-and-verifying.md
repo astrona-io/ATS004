@@ -20,6 +20,8 @@ tar xzf backup.tar.gz -C <dest>   # extract (x) into <dest>
 
 On a machine with a filesystem mounted at `/mnt/data`, back up its contents, list the archive, empty the folder and restore it:
 
+<!-- astrona:playground:renew -->
+
 ```sh
 sudo tar czf /root/data-backup.tar.gz -C /mnt/data .
 tar tzf /root/data-backup.tar.gz | head -5
@@ -104,7 +106,13 @@ For a `tar` archive, the check is simpler. `tar tzf` catches a damaged archive, 
 
 You can now clone a disk with `dd` and prove the clone is exact. The mission asks you to clone a disk that holds data onto a blank disk, byte for byte, and check the result.
 
-Start the mission and connect to its machine:
+The mission runs on its own training ship. A playground cannot be paused, so remove it first to free memory; it always starts clean again:
+
+```sh
+astrona destroy section-010-module-08-playground
+```
+
+Then start the mission and connect to it:
 
 ```sh
 astrona run --git git@github.com:astrona-io/ATS004.git -c sections/section-010/module-08/labs/lab-01
@@ -117,8 +125,9 @@ Read the task in [`question.md`](./labs/lab-01/question.md) and solve it on your
 astrona submit -c sections/section-010/module-08/labs/lab-01
 ```
 
-When the mission is done, remove it:
+When the mission is done, remove it and start a fresh playground:
 
 ```sh
 astrona destroy ats-004-lab-018
+astrona run --git ssh://git@github.com/astrona-io/ATS004.git -c sections/section-010/module-08/playground
 ```

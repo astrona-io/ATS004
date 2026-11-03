@@ -367,8 +367,79 @@ modules:
         path: sections/section-010/module-08/course-03-wrap-up.md
 
       - type: reading
+        title: "XFS: Creating, Growing and Repairing"
+        path: sections/section-010/module-09/course.md
+      - type: reading
+        title: "Creating and Inspecting XFS"
+        path: sections/section-010/module-09/course-01-creating-and-inspecting-xfs.md
+      - type: reading
+        title: "Growing and Repairing XFS"
+        path: sections/section-010/module-09/course-02-growing-and-repairing-xfs.md
+      - type: reading
+        title: Question
+        path: sections/section-010/module-09/labs/lab-01/question.md
+      - type: lab
+        title: "XFS Create, Mount and Check Lab"
+        path: sections/section-010/module-09/labs/lab-01
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: filesystems
+        task_kind: build
+        tags: [xfs, mkfs.xfs, xfs_repair, fstab, uuids, noatime]
+        learning_goals:
+          - Format a blank disk as XFS with the label NEWCARGO
+          - Mount it at /srv/newcargo by UUID through /etc/fstab with the options defaults,noatime
+          - Dry-run xfs_repair -n on an unmounted XFS disk and save the output without changing the disk
+        resources:
+          - name: "mkfs.xfs(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/mkfs.xfs.8.html
+          - name: "xfs_repair(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/xfs_repair.8.html
+          - name: "xfs_growfs(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/xfs_growfs.8.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-010/module-09/course-03-wrap-up.md
+
+      - type: reading
+        title: "Btrfs Basics"
+        path: sections/section-010/module-10/course.md
+      - type: reading
+        title: "Creating Btrfs and Subvolumes"
+        path: sections/section-010/module-10/course-01-creating-btrfs-and-subvolumes.md
+      - type: reading
+        title: "Snapshots and Resizing"
+        path: sections/section-010/module-10/course-02-snapshots-and-resizing.md
+      - type: reading
+        title: Question
+        path: sections/section-010/module-10/labs/lab-01/question.md
+      - type: lab
+        title: "Btrfs Subvolume and Snapshot Lab"
+        path: sections/section-010/module-10/labs/lab-01
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: filesystems
+        task_kind: build
+        tags: [btrfs, subvolumes, snapshots, fstab, uuids, mount]
+        learning_goals:
+          - Format the disk as Btrfs with the label VAULT and create the subvolume data
+          - Mount the subvolume at /srv/vault with subvol=data and a persistent /etc/fstab line that uses the UUID
+          - Take a read-only snapshot named data-snapshot of the subvolume
+        resources:
+          - name: "btrfs-subvolume(8) manual page"
+            url: https://btrfs.readthedocs.io/en/latest/btrfs-subvolume.html
+          - name: "mkfs.btrfs(8) manual page"
+            url: https://btrfs.readthedocs.io/en/latest/mkfs.btrfs.html
+          - name: "btrfs-filesystem(8) manual page"
+            url: https://btrfs.readthedocs.io/en/latest/btrfs-filesystem.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-010/module-10/course-03-wrap-up.md
+
+      - type: quiz
         title: "Section 010 Knowledge Check: Local Storage & Forensics"
-        path: sections/section-010/quiz.md
+        path: sections/section-010/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-010/capstone/labs/lab-01/question.md
@@ -437,6 +508,12 @@ modules:
             url: https://man7.org/linux/man-pages/man8/findmnt.8.html
           - name: "mount(8) manual page"
             url: https://man7.org/linux/man-pages/man8/mount.8.html
+      - type: reading
+        title: "Keeping an SSHFS Mount Alive"
+        path: sections/section-020/module-01/course-03-reconnecting-and-persistent-sshfs.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-020/module-01/course-04-wrap-up.md
 
       - type: reading
         title: "Enterprise Sharing with NFS"
@@ -471,10 +548,82 @@ modules:
             url: https://man7.org/linux/man-pages/man5/nfs.5.html
           - name: "Ubuntu Server: install and configure NFS"
             url: https://documentation.ubuntu.com/server/how-to/networking/install-nfs/
+      - type: reading
+        title: "Persistent NFS Mounts"
+        path: sections/section-020/module-02/course-03-persistent-nfs-mounts.md
+      - type: reading
+        title: "Troubleshooting NFS"
+        path: sections/section-020/module-02/course-04-troubleshooting-nfs.md
+      - type: reading
+        title: Question
+        path: sections/section-020/module-02/labs/lab-02/question.md
+      - type: lab
+        title: "Persistent Remote Mounts and NFS Repair Lab"
+        path: sections/section-020/module-02/labs/lab-02
+        difficulty: intermediate
+        estimated_duration: 30m
+        topic: remote-filesystems
+        task_kind: troubleshooting
+        tags: [sshfs, nfs, fstab, mount-options, exportfs, showmount]
+        learning_goals:
+          - Add persistent NFS and SSHFS lines to /etc/fstab with _netdev and nofail
+          - Repair the export so the NFS mount is accepted and mounts read-only
+          - Prove both mounts come back with mount -a
+        resources:
+          - name: "nfs(5) manual page"
+            url: https://man7.org/linux/man-pages/man5/nfs.5.html
+          - name: "fstab(5) manual page"
+            url: https://man7.org/linux/man-pages/man5/fstab.5.html
+          - name: "exports(5) manual page"
+            url: https://man7.org/linux/man-pages/man5/exports.5.html
+          - name: "sshfs(1) manual page"
+            url: https://man7.org/linux/man-pages/man1/sshfs.1.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-020/module-02/course-05-wrap-up.md
 
       - type: reading
+        title: "Network Block Devices: NBD and iSCSI"
+        path: sections/section-020/module-03/course.md
+      - type: reading
+        title: "Block Devices Versus Shared Files, and NBD"
+        path: sections/section-020/module-03/course-01-block-versus-file-sharing-and-nbd.md
+      - type: reading
+        title: "The iSCSI Initiator: Discover, Log In and Mount"
+        path: sections/section-020/module-03/course-02-iscsi-initiator-login-and-mount.md
+      - type: reading
+        title: "Making the Disk Come Back After a Restart"
+        path: sections/section-020/module-03/course-03-persistence-and-pitfalls.md
+      - type: reading
+        title: Question
+        path: sections/section-020/module-03/labs/lab-01/question.md
+      - type: lab
+        title: "iSCSI Disk on a Remote Server Lab"
+        path: sections/section-020/module-03/labs/lab-01
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: network-block-devices
+        task_kind: build
+        tags: [iscsi, iscsiadm, open-iscsi, netdev, fstab, ext4, uuids]
+        learning_goals:
+          - Discover and log in to an iSCSI target and find the new disk by its by-path name
+          - Create an ext4 filesystem on the iSCSI disk and mount it at /mnt/cargo
+          - Add a UUID= fstab line with _netdev and set node.startup to automatic
+        resources:
+          - name: "iscsiadm(8) manual page"
+            url: https://manpages.ubuntu.com/manpages/noble/man8/iscsiadm.8.html
+          - name: "nbd-client(8) manual page"
+            url: https://manpages.ubuntu.com/manpages/noble/man8/nbd-client.8.html
+          - name: "systemd.mount manual page"
+            url: https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-020/module-03/course-04-wrap-up.md
+
+      - type: quiz
         title: "Section 020 Knowledge Check: Remote Filesystems"
-        path: sections/section-020/quiz.md
+        path: sections/section-020/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-020/capstone/labs/lab-01/question.md
@@ -574,6 +723,12 @@ modules:
             url: https://man7.org/linux/man-pages/man8/lvcreate.8.html
           - name: "lvs(8) manual page"
             url: https://man7.org/linux/man-pages/man8/lvs.8.html
+      - type: reading
+        title: "How an LV Becomes a Device, and Stays Mounted"
+        path: sections/section-030/module-01/course-04-device-mapper-and-persistent-mounts.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-030/module-01/course-05-wrap-up.md
 
       - type: reading
         title: "Advanced LVM Operations"
@@ -706,6 +861,34 @@ modules:
             url: https://man7.org/linux/man-pages/man8/pvremove.8.html
           - name: "lvs(8) manual page"
             url: https://man7.org/linux/man-pages/man8/lvs.8.html
+      - type: reading
+        title: "Growing in One Command"
+        path: sections/section-030/module-02/course-05-growing-in-one-command.md
+      - type: reading
+        title: Question
+        path: sections/section-030/module-02/labs/lab-06/question.md
+      - type: lab
+        title: "Persistent LVM Mount and One-Command Grow Lab"
+        path: sections/section-030/module-02/labs/lab-06
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: lvm
+        task_kind: build
+        tags: [lvextend, lvcreate, ext4, fstab, uuids, resize2fs]
+        learning_goals:
+          - Mount a logical volume at boot with an /etc/fstab entry
+          - Grow the volume and its filesystem together with lvextend -r
+          - Confirm the data survived and mount -a still works
+        resources:
+          - name: "lvextend(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/lvextend.8.html
+          - name: "fstab(5) manual page"
+            url: https://man7.org/linux/man-pages/man5/fstab.5.html
+          - name: "resize2fs(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/resize2fs.8.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-030/module-02/course-06-wrap-up.md
 
       - type: reading
         title: "Software RAID Fundamentals"
@@ -740,6 +923,12 @@ modules:
             url: https://docs.kernel.org/admin-guide/md.html
           - name: "fstab(5) manual page"
             url: https://man7.org/linux/man-pages/man5/fstab.5.html
+      - type: reading
+        title: "Reading an Array Closely"
+        path: sections/section-030/module-03/course-03-reading-an-array.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-030/module-03/course-04-wrap-up.md
 
       - type: reading
         title: "RAID Maintenance and Recovery"
@@ -792,10 +981,37 @@ modules:
             url: https://man7.org/linux/man-pages/man5/mdadm.conf.5.html
           - name: "resize2fs(8) manual page"
             url: https://man7.org/linux/man-pages/man8/resize2fs.8.html
-
       - type: reading
+        title: "Stopping, Reassembling and Reusing Disks"
+        path: sections/section-030/module-04/course-03-stopping-and-reassembling.md
+      - type: reading
+        title: Question
+        path: sections/section-030/module-04/labs/lab-03/question.md
+      - type: lab
+        title: "RAID Stop, Reassemble and Wipe Lab"
+        path: sections/section-030/module-04/labs/lab-03
+        difficulty: intermediate
+        estimated_duration: 25m
+        topic: raid
+        task_kind: build
+        tags: [mdadm, raid1, mount, findmnt]
+        learning_goals:
+          - Stop a mirror and assemble it again with its data intact
+          - Clear a leftover RAID signature from a spare disk with --zero-superblock
+          - Prove the spare no longer belongs to any array
+        resources:
+          - name: "mdadm(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/mdadm.8.html
+          - name: "Linux md driver (kernel docs)"
+            url: https://docs.kernel.org/admin-guide/md.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-030/module-04/course-04-wrap-up.md
+
+      - type: quiz
         title: "Section 030 Knowledge Check: Dynamic & Redundant Volumes"
-        path: sections/section-030/quiz.md
+        path: sections/section-030/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-030/capstone/labs/lab-01/question.md
@@ -843,6 +1059,9 @@ modules:
         title: "Allocating, Activating & Deactivating a Swap File"
         path: sections/section-040/module-01/course-02-allocating-activating-deactivating.md
       - type: reading
+        title: "Making a Swap File Survive a Reboot"
+        path: sections/section-040/module-01/course-03-persisting-a-swap-file.md
+      - type: reading
         title: Question
         path: sections/section-040/module-01/labs/lab-01/question.md
       - type: lab
@@ -866,6 +1085,12 @@ modules:
             url: https://man7.org/linux/man-pages/man1/fallocate.1.html
           - name: "fstab(5) manual page"
             url: https://man7.org/linux/man-pages/man5/fstab.5.html
+      - type: reading
+        title: "Tuning Swap Behaviour with swappiness"
+        path: sections/section-040/module-01/course-04-swappiness-tuning.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-040/module-01/course-05-wrap-up.md
 
       - type: reading
         title: "Permanent Swap Partitions & Priority Scheduling"
@@ -874,8 +1099,11 @@ modules:
         title: "Partition vs File & Creating the Partition"
         path: sections/section-040/module-02/course-01-partition-vs-file-and-creating-it.md
       - type: reading
-        title: "Formatting, Priorities & Persistence"
-        path: sections/section-040/module-02/course-02-formatting-priorities-persistence.md
+        title: "Formatting, Activating & Priorities"
+        path: sections/section-040/module-02/course-02-formatting-activating-and-priorities.md
+      - type: reading
+        title: "Making Swap Persistent in /etc/fstab"
+        path: sections/section-040/module-02/course-03-persistence-in-fstab.md
       - type: reading
         title: Question
         path: sections/section-040/module-02/labs/lab-01/question.md
@@ -898,10 +1126,17 @@ modules:
             url: https://man7.org/linux/man-pages/man8/swapon.8.html
           - name: "fstab(5) manual page"
             url: https://man7.org/linux/man-pages/man5/fstab.5.html
-
       - type: reading
+        title: "Labels, the Swap Table & Fixing a Swap That Will Not Start"
+        path: sections/section-040/module-02/course-04-labels-swap-table-and-troubleshooting.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-040/module-02/course-05-wrap-up.md
+
+      - type: quiz
         title: "Section 040 Knowledge Check: Swap Space Management"
-        path: sections/section-040/quiz.md
+        path: sections/section-040/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-040/capstone/labs/lab-01/question.md
@@ -949,6 +1184,9 @@ modules:
         title: "The Master Map, Triggering & Idle Unmount"
         path: sections/section-050/module-01/course-02-master-map-and-triggering.md
       - type: reading
+        title: "Direct Maps & a Fixed Mount Point"
+        path: sections/section-050/module-01/course-03-direct-maps.md
+      - type: reading
         title: Question
         path: sections/section-050/module-01/labs/lab-01/question.md
       - type: lab
@@ -970,16 +1208,25 @@ modules:
             url: https://man7.org/linux/man-pages/man5/autofs.5.html
           - name: "automount(8) manual page"
             url: https://man7.org/linux/man-pages/man8/automount.8.html
+      - type: reading
+        title: "Drop-In Master Files & Debugging autofs"
+        path: sections/section-050/module-01/course-04-drop-ins-and-debugging.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-050/module-01/course-05-wrap-up.md
 
       - type: reading
         title: "Network Automount Maps & Tuning"
         path: sections/section-050/module-02/course.md
       - type: reading
-        title: "Discovering Exports & Writing a Sub-map"
+        title: "Discovering Exports & Writing a Map"
         path: sections/section-050/module-02/course-01-discovering-and-submap.md
       - type: reading
-        title: "Idle Unmount & Wildcards"
-        path: sections/section-050/module-02/course-02-wildcards-and-idle-unmount.md
+        title: "Idle Unmount & a Server That Stops Answering"
+        path: sections/section-050/module-02/course-02-idle-unmount-and-server-loss.md
+      - type: reading
+        title: "Wildcards: One Line for Many Exports"
+        path: sections/section-050/module-02/course-03-wildcards.md
       - type: reading
         title: Question
         path: sections/section-050/module-02/labs/lab-01/question.md
@@ -1002,10 +1249,17 @@ modules:
             url: https://man7.org/linux/man-pages/man5/autofs.5.html
           - name: "nfs(5) manual page"
             url: https://man7.org/linux/man-pages/man5/nfs.5.html
-
       - type: reading
+        title: "Exceptions: One Key With Its Own Options"
+        path: sections/section-050/module-02/course-04-exceptions-and-precedence.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-050/module-02/course-05-wrap-up.md
+
+      - type: quiz
         title: "Section 050 Knowledge Check: On-Demand Mounting (autofs)"
-        path: sections/section-050/quiz.md
+        path: sections/section-050/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-050/capstone/labs/lab-01/question.md
@@ -1053,6 +1307,9 @@ modules:
         title: "Per-Process Directories & Open File Descriptors"
         path: sections/section-060/module-01/course-02-per-process-and-file-descriptors.md
       - type: reading
+        title: "Limits, Status and Storage Counters"
+        path: sections/section-060/module-01/course-03-limits-status-and-storage-counters.md
+      - type: reading
         title: Question
         path: sections/section-060/module-01/labs/lab-01/question.md
       - type: lab
@@ -1073,6 +1330,9 @@ modules:
             url: https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html
           - name: "/proc/sys/fs (kernel documentation)"
             url: https://docs.kernel.org/admin-guide/sysctl/fs.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-060/module-01/course-04-wrap-up.md
 
       - type: reading
         title: "The Hardware Tree & Runtime Tuning: /sys & sysctl"
@@ -1081,8 +1341,14 @@ modules:
         title: "The Hardware Tree & the Mount List"
         path: sections/section-060/module-02/course-01-hardware-tree-and-mount-list.md
       - type: reading
-        title: "sysctl: Viewing, Changing & Persisting"
-        path: sections/section-060/module-02/course-02-sysctl-viewing-changing-persisting.md
+        title: "Block Queue Attributes & udev Rules"
+        path: sections/section-060/module-02/course-02-block-queue-attributes-and-udev.md
+      - type: reading
+        title: "sysctl: Viewing and Changing Parameters"
+        path: sections/section-060/module-02/course-03-sysctl-viewing-and-changing.md
+      - type: reading
+        title: "sysctl: Persisting and Precedence"
+        path: sections/section-060/module-02/course-04-sysctl-persisting-and-precedence.md
       - type: reading
         title: Question
         path: sections/section-060/module-02/labs/lab-01/question.md
@@ -1104,10 +1370,14 @@ modules:
             url: https://man7.org/linux/man-pages/man5/sysctl.d.5.html
           - name: "IP sysctl (kernel documentation)"
             url: https://docs.kernel.org/networking/ip-sysctl.html
-
       - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-060/module-02/course-05-wrap-up.md
+
+      - type: quiz
         title: "Section 060 Knowledge Check: Virtual Filesystems"
-        path: sections/section-060/quiz.md
+        path: sections/section-060/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-060/capstone/labs/lab-01/question.md
@@ -1151,8 +1421,14 @@ modules:
         title: "I/O Wait, IOPS & Throughput"
         path: sections/section-070/module-01/course-01-io-wait-iops-throughput.md
       - type: reading
-        title: "Reading iostat & Watching Saturation"
-        path: sections/section-070/module-01/course-02-iostat-and-saturation.md
+        title: "Where iostat Gets Its Numbers"
+        path: sections/section-070/module-01/course-02-where-iostat-gets-its-numbers.md
+      - type: reading
+        title: "Reading iostat Columns"
+        path: sections/section-070/module-01/course-03-reading-iostat-columns.md
+      - type: reading
+        title: "Watching a Device Saturate"
+        path: sections/section-070/module-01/course-04-watching-a-device-saturate.md
       - type: reading
         title: Question
         path: sections/section-070/module-01/labs/lab-01/question.md
@@ -1172,6 +1448,9 @@ modules:
             url: https://man7.org/linux/man-pages/man1/iostat.1.html
           - name: "I/O statistics fields (kernel documentation)"
             url: https://docs.kernel.org/admin-guide/iostats.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-070/module-01/course-05-wrap-up.md
 
       - type: reading
         title: "Process-Level Auditing: Identifying the Culprit"
@@ -1180,8 +1459,36 @@ modules:
         title: "From Device to Process: iotop & pidstat"
         path: sections/section-070/module-02/course-01-iotop-and-pidstat.md
       - type: reading
-        title: "lsof & Closing the Loop"
-        path: sections/section-070/module-02/course-02-lsof-and-closing-the-loop.md
+        title: "Where Per-Process I/O Numbers Come From"
+        path: sections/section-070/module-02/course-02-per-process-io-counters.md
+      - type: reading
+        title: "lsof: Which File, Which Process"
+        path: sections/section-070/module-02/course-03-lsof-files-and-processes.md
+      - type: reading
+        title: Question
+        path: sections/section-070/module-02/labs/lab-02/question.md
+      - type: lab
+        title: "Free Hidden Space and Pin the Scheduler Lab"
+        path: sections/section-070/module-02/labs/lab-02
+        difficulty: advanced
+        estimated_duration: 30m
+        topic: performance
+        task_kind: troubleshooting
+        tags: [lsof, df, du, udev, io-scheduler, ext4]
+        learning_goals:
+          - Find the process that holds a deleted file open with lsof +L1
+          - Free the hidden space by stopping that process
+          - Make a disk's I/O scheduler stick with a udev rule
+        resources:
+          - name: "lsof(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/lsof.8.html
+          - name: "udev(7) manual page"
+            url: https://man7.org/linux/man-pages/man7/udev.7.html
+          - name: "Linux block I/O schedulers"
+            url: https://docs.kernel.org/block/switching-sched.html
+      - type: reading
+        title: "Closing the Loop"
+        path: sections/section-070/module-02/course-04-closing-the-loop.md
       - type: reading
         title: Question
         path: sections/section-070/module-02/labs/lab-01/question.md
@@ -1203,10 +1510,14 @@ modules:
             url: https://man7.org/linux/man-pages/man1/pidstat.1.html
           - name: "lsof(8) manual page"
             url: https://man7.org/linux/man-pages/man8/lsof.8.html
-
       - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-070/module-02/course-05-wrap-up.md
+
+      - type: quiz
         title: "Section 070 Knowledge Check: Storage Performance"
-        path: sections/section-070/quiz.md
+        path: sections/section-070/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-070/capstone/labs/lab-01/question.md
@@ -1276,6 +1587,12 @@ modules:
             url: https://man7.org/linux/man-pages/man1/df.1.html
           - name: "findmnt(8) manual page"
             url: https://man7.org/linux/man-pages/man8/findmnt.8.html
+      - type: reading
+        title: "When df and du Disagree"
+        path: sections/section-080/module-01/course-03-when-df-and-du-disagree.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-080/module-01/course-04-wrap-up.md
 
       - type: reading
         title: "User and Group Disk Quotas"
@@ -1283,6 +1600,9 @@ modules:
       - type: reading
         title: "Turning Quotas On & Setting Limits"
         path: sections/section-080/module-02/course-01-turning-on-and-setting-limits.md
+      - type: reading
+        title: "Group Quotas, Copying Limits & Reading Reports"
+        path: sections/section-080/module-02/course-02-group-quotas-and-reports.md
       - type: reading
         title: Question
         path: sections/section-080/module-02/labs/lab-01/question.md
@@ -1309,7 +1629,7 @@ modules:
             url: https://man7.org/linux/man-pages/man8/repquota.8.html
       - type: reading
         title: "Hitting the Limit & the Grace Period"
-        path: sections/section-080/module-02/course-02-hitting-the-limit-and-grace-period.md
+        path: sections/section-080/module-02/course-03-hitting-the-limit-and-grace-period.md
       - type: reading
         title: Question
         path: sections/section-080/module-02/labs/lab-02/question.md
@@ -1332,6 +1652,9 @@ modules:
             url: https://man7.org/linux/man-pages/man8/repquota.8.html
           - name: "quota(1) manual page"
             url: https://man7.org/linux/man-pages/man1/quota.1.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-080/module-02/course-04-wrap-up.md
 
       - type: reading
         title: "XFS Quotas and Project Quotas"
@@ -1362,6 +1685,34 @@ modules:
             url: https://man7.org/linux/man-pages/man8/xfs_quota.8.html
           - name: "xfs(5) manual page"
             url: https://man7.org/linux/man-pages/man5/xfs.5.html
+      - type: reading
+        title: "Group Limits, Grace Timers & Switching Quotas Off"
+        path: sections/section-080/module-03/course-03-group-quotas-timers-and-switching-off.md
+      - type: reading
+        title: Question
+        path: sections/section-080/module-03/labs/lab-02/question.md
+      - type: lab
+        title: "Copy User Quotas and Set XFS Group Limits Lab"
+        path: sections/section-080/module-03/labs/lab-02
+        difficulty: intermediate
+        estimated_duration: 30m
+        topic: quotas
+        task_kind: build
+        tags: [quota, user-quota, group-quota, xfs-quota, grace-period, xfs]
+        learning_goals:
+          - Copy one user's quota to other users with edquota -p
+          - Set block limits on a group of an XFS filesystem
+          - Set the group grace time with xfs_quota
+        resources:
+          - name: "edquota(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/edquota.8.html
+          - name: "repquota(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/repquota.8.html
+          - name: "xfs_quota(8) manual page"
+            url: https://man7.org/linux/man-pages/man8/xfs_quota.8.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-080/module-03/course-04-wrap-up.md
 
       - type: reading
         title: "Navigating Shortcuts: Symbolic Links & FHS"
@@ -1370,8 +1721,11 @@ modules:
         title: "What a Symlink Is & Finding Them"
         path: sections/section-080/module-04/course-01-what-a-symlink-is-and-finding-them.md
       - type: reading
+        title: "Creating Links, Hard Links & Dangling Links"
+        path: sections/section-080/module-04/course-02-creating-links-hard-links-and-dangling.md
+      - type: reading
         title: "Resolving, du's Blind Spot & Removing Safely"
-        path: sections/section-080/module-04/course-02-resolving-du-and-removing-safely.md
+        path: sections/section-080/module-04/course-03-resolving-du-and-removing-safely.md
       - type: reading
         title: Question
         path: sections/section-080/module-04/labs/lab-01/question.md
@@ -1393,10 +1747,39 @@ modules:
             url: https://man7.org/linux/man-pages/man1/readlink.1.html
           - name: "find(1) manual page"
             url: https://man7.org/linux/man-pages/man1/find.1.html
-
       - type: reading
+        title: "The Filesystem Hierarchy"
+        path: sections/section-080/module-04/course-04-the-filesystem-hierarchy.md
+      - type: reading
+        title: Question
+        path: sections/section-080/module-04/labs/lab-02/question.md
+      - type: lab
+        title: "Place Files by FHS and Link Them Lab"
+        path: sections/section-080/module-04/labs/lab-02
+        difficulty: beginner
+        estimated_duration: 20m
+        topic: links-and-hierarchy
+        task_kind: build
+        tags: [symlinks, hard-links, readlink, fhs, find]
+        learning_goals:
+          - Move files to the directories the Filesystem Hierarchy Standard names for them
+          - Make a hard link and prove it shares the inode
+          - Make symbolic links that point to the right targets
+        resources:
+          - name: "ln(1) manual page"
+            url: https://man7.org/linux/man-pages/man1/ln.1.html
+          - name: "hier(7) manual page"
+            url: https://man7.org/linux/man-pages/man7/hier.7.html
+          - name: "find(1) manual page"
+            url: https://man7.org/linux/man-pages/man1/find.1.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-080/module-04/course-05-wrap-up.md
+
+      - type: quiz
         title: "Section 080 Knowledge Check: Capacity, Quotas & Symlinks"
-        path: sections/section-080/quiz.md
+        path: sections/section-080/quiz.yaml
+        pass_score: 70
       - type: reading
         title: Question
         path: sections/section-080/capstone/labs/lab-01/question.md
@@ -1430,6 +1813,7 @@ modules:
       Foundation exam pressure.
 
     content:
-      - type: reading
+      - type: quiz
         title: "LFCS Storage Domain Certification Quiz"
-        path: sections/final-domain-quiz.md
+        path: sections/final-domain-quiz.yaml
+        pass_score: 70

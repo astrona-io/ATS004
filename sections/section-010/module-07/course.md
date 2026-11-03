@@ -16,16 +16,31 @@ After this module you can:
 
 ## Before you start
 
-This module is short and has no playground. You read the two parts, then prove the skill in one graded mission.
+Every mission starts with a pre-flight check. Make sure you know the basics below, and know what waits for you in your training ship.
 
 ### What you should already know
 
 - **Creating and mounting an ext4 filesystem.** You know `lsblk`, `mkfs.ext4` and `mount`, and that a filesystem is the shelving system you build inside an empty cargo hold.
 - **Reading `/etc/fstab` entries.** You know that the filesystem type and the mount options sit in their own columns.
 
-### The machine you will use
+### What is in your playground
 
-The mission machine is an Ubuntu 24.04 virtual machine with one spare 1 GB disk, not yet formatted. `dosfstools`, the package that provides `mkfs.vfat` and `fatlabel`, is already installed. The examples in the parts use `/dev/vdb` for the spare disk; on a real machine, always confirm the name with `lsblk` first.
+Your playground is one training spaceship: an Ubuntu 24.04 virtual machine with passwordless `sudo`.
+
+- One spare 1 GB disk with no filesystem yet. It is usually `/dev/vdb`, and it is also reachable as `/dev/disk/by-id/virtio-s010m07-media`. Always confirm the name with `lsblk`.
+- `dosfstools`, the package that provides `mkfs.vfat` and `fatlabel`, is installed.
+
+Start the playground and connect to it with `astrona ssh section-010-module-07-playground`. Run every command in the parts in that shell.
+
+<!-- astrona:playground -->
+> [!NOTE]
+> 🧪 **Hands-on playground for this module** — a clean, throwaway machine to explore on. No task, no grading. Folder: [`playground/`](https://github.com/astrona-io/ATS004/tree/main/sections/section-010/module-07/playground)
+>
+> ```sh
+> astrona run --git ssh://git@github.com/astrona-io/ATS004.git -c sections/section-010/module-07/playground
+> astrona destroy section-010-module-07-playground
+> ```
+
 
 ## The parts of this module
 

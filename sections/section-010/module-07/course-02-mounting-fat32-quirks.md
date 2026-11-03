@@ -20,6 +20,8 @@ If you mount a FAT32 filesystem without any of these options, the kernel uses `u
 
 On a machine with a FAT32 disk at `/dev/vdb`, mount the disk once with no options, try to write as yourself, then mount it again with your own user and group IDs:
 
+<!-- astrona:playground:renew -->
+
 ```sh
 sudo mkdir -p /mnt/usbdata
 sudo mount /dev/vdb /mnt/usbdata
@@ -95,7 +97,13 @@ It is never the right choice for a Linux system disk or for any data disk that n
 
 You can now format a disk as FAT32 with a label and mount it so that your own user owns the files. The mission asks you to turn a blank disk into a USB-style drive that the `ubuntu` user can write to without `sudo`.
 
-Start the mission and connect to its machine:
+The mission runs on its own training ship. A playground cannot be paused, so remove it first to free memory; it always starts clean again:
+
+```sh
+astrona destroy section-010-module-07-playground
+```
+
+Then start the mission and connect to it:
 
 ```sh
 astrona run --git git@github.com:astrona-io/ATS004.git -c sections/section-010/module-07/labs/lab-01
@@ -108,8 +116,9 @@ Read the task in [`question.md`](./labs/lab-01/question.md) and solve it on your
 astrona submit -c sections/section-010/module-07/labs/lab-01
 ```
 
-When the mission is done, remove it:
+When the mission is done, remove it and start a fresh playground:
 
 ```sh
 astrona destroy ats-004-lab-017
+astrona run --git ssh://git@github.com/astrona-io/ATS004.git -c sections/section-010/module-07/playground
 ```

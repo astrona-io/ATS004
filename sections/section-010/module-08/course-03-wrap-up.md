@@ -62,7 +62,7 @@ The direction: `if=` is read, `of=` is overwritten. Run `lsblk` right before the
 
 ## Clean up
 
-This module has no playground. If a mission machine is still running, remove it.
+Land your training ship before you leave. If the playground or a mission machine is still running, remove it.
 
 First, see what is still running:
 
@@ -70,12 +70,18 @@ First, see what is still running:
 astrona list
 ```
 
-If the list shows the mission, remove it by its name:
+Remove the playground. The command takes its name, not its folder path:
+
+```sh
+astrona destroy section-010-module-08-playground
+```
+
+If the list also shows the mission, remove it by its name:
 
 ```sh
 astrona destroy ats-004-lab-018
 ```
 
-Run `astrona list` again. The mission should no longer be in the list.
+Run `astrona list` again. The playground and the mission should no longer be in the list.
 
 > *`dd` copies the hold, `tar` packs the cargo, and a checksum proves the copy is real.*
